@@ -43,8 +43,13 @@ class Product(models.Model):
     name = models.CharField(max_length=150)
     slug = models.SlugField(max_length=170, unique=True, blank=True)
     description = models.TextField(blank=True)
-    price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True,
-                                 help_text="Leave blank if price is on request")
+    weight = models.DecimalField(max_digits=8, decimal_places=3, null=True, blank=True, help_text="Weight in grams (e.g. 5.200)")
+    metal_type = models.CharField(max_length=20, choices=[
+        ('gold', 'Gold'),
+        ('silver', 'Silver'),
+        ('diamond', 'Diamond'),
+        ('other', 'Other'),
+    ], default='gold', help_text="Used to match the correct live rate on the frontend")
     branch = models.ForeignKey(Branch, on_delete=models.CASCADE, related_name='products')
     category = models.ForeignKey(Category, on_delete=models.SET_NULL, null=True, related_name='products')
     is_featured = models.BooleanField(default=False)

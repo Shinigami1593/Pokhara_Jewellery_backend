@@ -44,7 +44,7 @@ class ProductImageInline(admin.TabularInline):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ('name', 'branch', 'category', 'price', 'is_featured', 'is_available', 'created_at')
+    list_display = ('name', 'branch', 'category', 'weight', 'metal_type', 'is_featured', 'is_available', 'created_at')
     list_filter = ('branch', 'category', 'is_featured', 'is_available')
     search_fields = ('name', 'description')
     list_editable = ('is_featured', 'is_available')

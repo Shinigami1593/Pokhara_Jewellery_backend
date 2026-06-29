@@ -5,8 +5,7 @@ from .models import Branch, Category, Product, ProductImage, BlogPost, ContactMe
 class BranchSerializer(serializers.ModelSerializer):
     class Meta:
         model = Branch
-        fields = ['id', 'name', 'address', 'map_link', 'whatsapp_number',
-                   'email', 'phone', 'description', 'is_active']
+        fields = ['id', 'name', 'address', 'map_link', 'whatsapp_number', 'email', 'phone', 'description', 'is_active']
 
 
 class CategorySerializer(serializers.ModelSerializer):
@@ -28,8 +27,7 @@ class ProductListSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Product
-        fields = ['id', 'name', 'slug', 'price', 'category_name',
-                   'is_featured', 'primary_image']
+        fields = ['id', 'name', 'slug', 'weight', 'metal_type', 'category_name', 'is_featured', 'primary_image']
 
     def get_primary_image(self, obj):
         image = obj.images.filter(is_primary=True).first() or obj.images.first()
@@ -48,7 +46,7 @@ class ProductDetailSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Product
-        fields = ['id', 'name', 'slug', 'description', 'price', 'branch', 'category', 'is_featured', 'is_available', 'images', 'created_at']
+        fields = ['id', 'name', 'slug', 'description', 'weight', 'metal_type', 'branch', 'category', 'is_featured', 'is_available', 'images', 'created_at']
 
 
 class BlogPostListSerializer(serializers.ModelSerializer):
